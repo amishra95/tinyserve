@@ -1,0 +1,167 @@
+{
+  "Attention kernel": [
+    {
+      "implementation": "written out",
+      "8 x 256 tokens": "343 ms"
+    },
+    {
+      "implementation": "fused (PyTorch SDPA)",
+      "8 x 256 tokens": "258 ms"
+    }
+  ],
+  "Prefill logits": [
+    {
+      "computed for": "all positions",
+      "8 x 200 tokens": "225 ms",
+      "logits memory": "3.28 MB"
+    },
+    {
+      "computed for": "last position only",
+      "8 x 200 tokens": "219 ms",
+      "logits memory": "0.02 MB"
+    }
+  ],
+  "KV cache": [
+    {
+      "mode": "recompute",
+      "tokens/s": "42",
+      "speedup": "1.0x"
+    },
+    {
+      "mode": "cached",
+      "tokens/s": "141",
+      "speedup": "3.4x"
+    }
+  ],
+  "Continuous batching": [
+    {
+      "mode": "one at a time",
+      "tokens/s": "139",
+      "mean time to first token": "6.28 s",
+      "engine steps": 1697
+    },
+    {
+      "mode": "static, batch 8",
+      "tokens/s": "294",
+      "mean time to first token": "2.35 s",
+      "engine steps": 668
+    },
+    {
+      "mode": "continuous, batch 8",
+      "tokens/s": "465",
+      "mean time to first token": "1.01 s",
+      "engine steps": 286
+    }
+  ],
+  "Prefix caching": [
+    {
+      "prefix cache": "off",
+      "prompt tokens reused": "0%",
+      "total time": "0.84 s"
+    },
+    {
+      "prefix cache": "on",
+      "prompt tokens reused": "90%",
+      "total time": "0.17 s"
+    }
+  ],
+  "KV memory": [
+    {
+      "strategy": "reserve the maximum length for 16 slots",
+      "KV memory": "12.6 MB",
+      "preemptions": "-"
+    },
+    {
+      "strategy": "paged, peak use",
+      "KV memory": "5.1 MB",
+      "preemptions": 0
+    },
+    {
+      "strategy": "paged, pool cut to half that",
+      "KV memory": "2.6 MB",
+      "preemptions": 15
+    }
+  ],
+  "speculative_identical": {
+    "2": "6/6",
+    "4": "6/6",
+    "8": "6/6"
+  },
+  "Speculative decoding": [
+    {
+      "mode": "large model alone",
+      "guesses accepted": "-",
+      "large-model calls": 576,
+      "tokens/s": "143",
+      "speedup": "1.00x"
+    },
+    {
+      "mode": "k=2",
+      "guesses accepted": "56%",
+      "large-model calls": 274,
+      "tokens/s": "176",
+      "speedup": "1.23x"
+    },
+    {
+      "mode": "k=4",
+      "guesses accepted": "40%",
+      "large-model calls": 224,
+      "tokens/s": "153",
+      "speedup": "1.07x"
+    },
+    {
+      "mode": "k=8",
+      "guesses accepted": "25%",
+      "large-model calls": 198,
+      "tokens/s": "115",
+      "speedup": "0.80x"
+    }
+  ],
+  "Quantization": [
+    {
+      "weights": "float32",
+      "size": "17.45 MB",
+      "held-out loss": "2.8515",
+      "tokens/s": "144"
+    },
+    {
+      "weights": "int8",
+      "size": "4.82 MB",
+      "held-out loss": "2.8515",
+      "tokens/s": "95"
+    },
+    {
+      "weights": "int4",
+      "size": "3.18 MB",
+      "held-out loss": "2.8542",
+      "tokens/s": "52"
+    }
+  ],
+  "Model routing": [
+    {
+      "policy": "always small",
+      "sent to large": "0%",
+      "loss on continuation": "2.949"
+    },
+    {
+      "policy": "random",
+      "sent to large": "50%",
+      "loss on continuation": "2.910"
+    },
+    {
+      "policy": "router (entropy)",
+      "sent to large": "50%",
+      "loss on continuation": "2.908"
+    },
+    {
+      "policy": "perfect hindsight",
+      "sent to large": "50%",
+      "loss on continuation": "2.854"
+    },
+    {
+      "policy": "always large",
+      "sent to large": "100%",
+      "loss on continuation": "2.871"
+    }
+  ]
+}

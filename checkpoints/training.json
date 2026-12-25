@@ -1,0 +1,12 @@
+{
+  "small": {
+    "params": 252384,
+    "steps": 2000,
+    "val_loss": 2.9442
+  },
+  "large": {
+    "params": 4361472,
+    "steps": 1250,
+    "val_loss": 2.8515
+  }
+}
